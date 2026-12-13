@@ -1,8 +1,8 @@
 {
-  "version": "0.1",
-  "fecha": "2026-11-06",
-  "descripcion": "Diccionario de términos de cadera para el marcado automático de Aurora Voz. Alineado con el formato de descripción v0.3 (RadLex + AO/OTA) y la ontología OCHM 31-B.",
-  "nota": "Los sinónimos y abreviaturas son una propuesta inicial; los radiólogos los validan en la sesión de calibración. Los códigos RID salen del archivo oficial RadLex.owl (RSNA/RadLex).",
+  "version": "0.2",
+  "fecha": "2026-12-13",
+  "descripcion": "Diccionario de términos de cadera para el marcado automático de Aurora Voz. Alineado con el formato de descripción v0.3 y la plantilla v0.5 (RadLex + AO/OTA) y la ontología OCHM 31-B.",
+  "nota": "Los sinónimos y abreviaturas son una propuesta inicial; los radiólogos los validan en la sesión de calibración. Los códigos RID salen del archivo oficial RadLex.owl (RSNA/RadLex). v0.2 (13 dic 2026): la axial de cadera es la axiolateral inferosuperior (Danelius-Miller, RID43616) y se separa de la lateral, la lateral en rana y la lateral con rayo horizontal, como en la plantilla v0.5.",
   "terminos": [
     {"termino": "fémur", "categoria": "anatomia", "rid": "RID2662", "sinonimos": [], "abreviaturas": []},
     {"termino": "cabeza femoral", "categoria": "anatomia", "rid": "RID2664", "sinonimos": ["cabeza del fémur"], "abreviaturas": []},
@@ -13,7 +13,6 @@
     {"termino": "articulación coxofemoral", "categoria": "anatomia", "rid": "RID2640", "sinonimos": ["coxofemoral", "articulación de la cadera"], "abreviaturas": []},
     {"termino": "cadera", "categoria": "anatomia", "rid": "RID2640", "sinonimos": [], "abreviaturas": []},
     {"termino": "pelvis", "categoria": "anatomia", "rid": "RID2507", "sinonimos": [], "abreviaturas": []},
-
     {"termino": "fractura", "categoria": "hallazgo", "rid": "RID4650", "sinonimos": [], "abreviaturas": ["fx"]},
     {"termino": "subcapital", "categoria": "localizacion_ao", "rid": "RID2668", "ao": "31B1", "sinonimos": [], "abreviaturas": []},
     {"termino": "transcervical", "categoria": "localizacion_ao", "rid": "RID2668", "ao": "31B2", "sinonimos": ["mediocervical"], "abreviaturas": []},
@@ -36,11 +35,13 @@
     {"termino": "material de osteosíntesis", "categoria": "material", "rid": "RID5459", "sinonimos": ["osteosíntesis"], "abreviaturas": []},
     {"termino": "prótesis", "categoria": "material", "rid": "RID5537", "sinonimos": ["artroplastia"], "abreviaturas": []},
     {"termino": "hemiartroplastia", "categoria": "material", "rid": "RID5542", "sinonimos": [], "abreviaturas": []},
-
     {"termino": "izquierda", "categoria": "lado", "rid": "RID5824", "sinonimos": [], "abreviaturas": ["izq"]},
     {"termino": "derecha", "categoria": "lado", "rid": "RID5825", "sinonimos": [], "abreviaturas": ["der"]},
     {"termino": "bilateral", "categoria": "lado", "rid": "RID5771", "sinonimos": [], "abreviaturas": []},
     {"termino": "proyección anteroposterior", "categoria": "proyeccion", "rid": "RID28784", "sinonimos": ["anteroposterior"], "abreviaturas": ["AP"]},
-    {"termino": "proyección axial", "categoria": "proyeccion", "rid": "RID10523", "sinonimos": ["proyección lateral"], "abreviaturas": []}
+    {"termino": "proyección axial", "categoria": "proyeccion", "rid": "RID43616", "sinonimos": ["axiolateral"], "abreviaturas": []},
+    {"termino": "proyección lateral", "categoria": "proyeccion", "rid": "RID10523", "sinonimos": [], "abreviaturas": []},
+    {"termino": "lateral en posición de rana", "categoria": "proyeccion", "rid": "RID50107", "sinonimos": ["posición de rana"], "abreviaturas": []},
+    {"termino": "lateral con rayo horizontal", "categoria": "proyeccion", "rid": "RID45782", "sinonimos": ["rayo horizontal"], "abreviaturas": []}
   ]
 }

@@ -57,3 +57,15 @@ Decisión de la líder del proyecto: la axial de cadera se resuelve con las term
 - Bilateral: sin código (la axial es de un lado; no hay Danelius-Miller bilateral). Lado vacío: sin código.
 - Pruebas: 2 nuevas (38 en total); los códigos se verifican contra el subconjunto de 230 códigos del Playbook.
 - Pendiente de diseño: la plantilla v0.4 tiene un solo valor «Axial (lateral)». Para dar código exacto a la lateral, la lateral en rana y la lateral con rayo horizontal (todas existen en el Playbook) hay que separar esos valores en la plantilla.
+
+## Regla 0.4 y plantilla v0.5 (13 dic 2026)
+
+Decisión de la líder del proyecto: separar las vistas laterales en la plantilla (v0.5).
+
+- Proyección: «AP de pelvis», «AP de cadera», «Axial de cadera», «Lateral de cadera», «Lateral en rana de cadera», «Lateral con rayo horizontal de cadera», «Otra».
+- Axial: Danelius-Miller, aproximada (sin cambio desde la 0.3).
+- Lateral: 36603-9 izq., 37730-9 der., 36602-1 sin lado; exacta. Bilateral sin código.
+- Lateral en rana: 36994-2 izq., 37729-1 der., 36993-4 bilateral, 30786-8 sin lado; exacta.
+- Lateral con rayo horizontal: 36987-6 izq., 37727-5 der., 36986-8 bilateral, 36985-0 sin lado; exacta.
+- Diccionario v0.2: «proyección lateral» deja de ser sinónimo de la axial; la axial lleva RID43616 (Danelius-Miller) y el sinónimo «axiolateral»; términos nuevos «proyección lateral» (RID10523), «lateral en posición de rana» (RID50107) y «lateral con rayo horizontal» (RID45782). 39 términos, 32 con RID, 25 sinónimos, 4 abreviaturas.
+- Pruebas: 40 (2 nuevas).

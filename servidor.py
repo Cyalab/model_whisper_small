@@ -162,7 +162,7 @@ class DecisionLado(BaseModel):
 class GuardarRequest(BaseModel):
     texto: str
     marcas: list[Marca] = []
-    # Plantilla v0.4: lo que confirmó el radiólogo después del prellenado.
+    # Plantilla v0.5: lo que confirmó el radiólogo después del prellenado.
     campos_confirmados: dict[str, str | None] = {}
     lado_estudio: DecisionLado | None = None
     # De dónde salió el texto: "dictado" (Whisper) o "nota" (OCR de una nota manuscrita).
@@ -271,7 +271,7 @@ async def api_guardar(datos: GuardarRequest):
                 # del radiólogo (pares para el aprendizaje activo)
                 "marcas_automaticas": marcar(datos.texto),
                 "version_diccionario": version_diccionario(),
-                # Plantilla v0.4: prellenado, confirmación, diferencias y lado del estudio
+                # Plantilla v0.5: prellenado, confirmación, diferencias y lado del estudio
                 "plantilla": plantilla,
                 "fecha": datetime.now().strftime("%d/%m/%Y %H:%M"),
             },

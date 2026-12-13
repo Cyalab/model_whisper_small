@@ -31,7 +31,7 @@ def test_ap_de_cadera_sin_lado_y_bilateral_como_en_el_excel():
 
 def test_sin_codigo_explica_el_motivo():
     for proy, lado in [("AP de cadera", None), ("AP de cadera", ""),
-                       ("Axial (lateral) de cadera", None), ("Axial (lateral) de cadera", "Bilateral"),
+                       ("Axial de cadera", None), ("Axial de cadera", "Bilateral"),
                        ("Otra", None), (None, "Derecho")]:
         r = codigo_estudio(proy, lado)
         assert r["loinc"] is None and r["nombre_loinc"] is None
@@ -42,16 +42,49 @@ def test_axial_es_danelius_miller_aproximada():
     """Regla 0.3: la axial de cadera es la axiolateral inferosuperior (Danelius-Miller)."""
     esperados = {"Izquierdo": "69141-0", "Derecho": "39514-5", "Sin lado": "69132-9"}
     for lado, codigo in esperados.items():
-        r = codigo_estudio("Axial (lateral) de cadera", lado)
+        r = codigo_estudio("Axial de cadera", lado)
         assert (r["loinc"], r["correspondencia"]) == (codigo, "aproximada")
         assert "Danelius-Miller" in r["nota"]
-        assert r["version_regla"] == "0.3"
+        assert r["version_regla"] == "0.4"
 
 
 def test_prellenado_axial_con_lado_propone_danelius_miller():
     p = prellenar("Proyección axial de cadera izquierda. Fractura subcapital izquierda.")
-    assert p["campos"]["Proyección"]["valor"] == "Axial (lateral) de cadera"
+    assert p["campos"]["Proyección"]["valor"] == "Axial de cadera"
     assert p["estudio_loinc"]["loinc"] == "69141-0"
+
+
+def test_laterales_de_cadera_con_codigo_exacto():
+    """Regla 0.4 (plantilla v0.5): lateral, rana y rayo horizontal tienen su código exacto."""
+    esperados = {
+        ("Lateral de cadera", "Izquierdo"): "36603-9", ("Lateral de cadera", "Derecho"): "37730-9",
+        ("Lateral de cadera", "Sin lado"): "36602-1",
+        ("Lateral en rana de cadera", "Izquierdo"): "36994-2",
+        ("Lateral en rana de cadera", "Derecho"): "37729-1",
+        ("Lateral en rana de cadera", "Bilateral"): "36993-4",
+        ("Lateral en rana de cadera", "Sin lado"): "30786-8",
+        ("Lateral con rayo horizontal de cadera", "Izquierdo"): "36987-6",
+        ("Lateral con rayo horizontal de cadera", "Derecho"): "37727-5",
+        ("Lateral con rayo horizontal de cadera", "Bilateral"): "36986-8",
+        ("Lateral con rayo horizontal de cadera", "Sin lado"): "36985-0",
+    }
+    for (proy, lado), codigo in esperados.items():
+        r = codigo_estudio(proy, lado)
+        assert (r["loinc"], r["correspondencia"]) == (codigo, "exacta"), (proy, lado)
+    assert codigo_estudio("Lateral de cadera", "Bilateral")["loinc"] is None
+
+
+def test_prellenado_distingue_las_laterales():
+    casos = {
+        "Proyección lateral de cadera derecha. Sin fractura.": ("Lateral de cadera", "37730-9"),
+        "Lateral en posición de rana de cadera izquierda. Sin fractura.": ("Lateral en rana de cadera", "36994-2"),
+        "Lateral con rayo horizontal de cadera derecha. Sin fractura.":
+            ("Lateral con rayo horizontal de cadera", "37727-5"),
+    }
+    for texto, (valor, codigo) in casos.items():
+        p = prellenar(texto)
+        assert p["campos"]["Proyección"]["valor"] == valor, texto
+        assert p["estudio_loinc"]["loinc"] == codigo, texto
 
 
 def test_toda_combinacion_de_la_plantilla_responde_sin_error():

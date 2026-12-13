@@ -1,4 +1,4 @@
-"""Prellenado de la plantilla de informe estructurado de cadera (v0.4) a partir del dictado.
+"""Prellenado de la plantilla de informe estructurado de cadera (v0.5) a partir del dictado.
 
 Decisiones de la líder del proyecto (10 nov 2026):
   - Aurora Voz prellena los campos de la plantilla y el radiólogo confirma.
@@ -24,11 +24,12 @@ from loinc import codigo_estudio
 from marcado import marcar, plegar
 
 VERSION_REGLAS = "0.1-provisional"
-VERSION_PLANTILLA = "v0.4"
+VERSION_PLANTILLA = "v0.5"
 
-# Valores permitidos: los mismos de la hoja «Listas» de la plantilla v0.4.
+# Valores permitidos: los mismos de la hoja «Listas» de la plantilla v0.5.
 VALORES = {
-    "Proyección": ["AP de pelvis", "AP de cadera", "Axial (lateral) de cadera", "Otra"],
+    "Proyección": ["AP de pelvis", "AP de cadera", "Axial de cadera", "Lateral de cadera",
+                   "Lateral en rana de cadera", "Lateral con rayo horizontal de cadera", "Otra"],
     "Lado del estudio": ["Izquierdo", "Derecho", "Bilateral", "Sin lado"],
     "Lado del hallazgo": ["Izquierdo", "Derecho", "Bilateral"],
     "Fractura": ["Presente", "Ausente", "Dudosa"],
@@ -49,6 +50,14 @@ VALORES = {
 CAMPOS_VOZ = [c for c in VALORES if c != "Lado del estudio"]
 
 LADO = {"izquierda": "Izquierdo", "derecha": "Derecho", "bilateral": "Bilateral"}
+
+# R1, vistas de cadera distintas de la AP (plantilla v0.5): término del diccionario -> valor.
+PROYECCION_LATERAL = {
+    "proyección axial": "Axial de cadera",
+    "proyección lateral": "Lateral de cadera",
+    "lateral en posición de rana": "Lateral en rana de cadera",
+    "lateral con rayo horizontal": "Lateral con rayo horizontal de cadera",
+}
 LADO_DICOM = {"L": "Izquierdo", "R": "Derecho", "B": "Bilateral",
               "IZQUIERDO": "Izquierdo", "DERECHO": "Derecho", "BILATERAL": "Bilateral",
               "SIN LADO": "Sin lado"}
@@ -164,8 +173,8 @@ def prellenar(texto: str, marcas: list[dict] | None = None, lado_dicom: str | No
                                and m["fin"] <= h["inicio"] < b), default=b)
         siguientes = [x for x in marcas if 0 <= x["inicio"] - m["fin"] <= 30
                       and x["inicio"] < primer_hallazgo]
-        if m["termino"] == "proyección axial":
-            c.proponer("Proyección", "Axial (lateral) de cadera", "R1 proyección", m)
+        if m["termino"] in PROYECCION_LATERAL:
+            c.proponer("Proyección", PROYECCION_LATERAL[m["termino"]], "R1 proyección", m)
         else:
             region = next((x for x in siguientes if x["categoria"] == "anatomia"
                            and x["termino"] in ("pelvis", "cadera", "articulación coxofemoral")), None)
