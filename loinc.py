@@ -8,6 +8,14 @@ Regla: el código se toma de dos campos que la persona ya confirma en la plantil
 correspondencia exacta o aproximada, y siempre se dice cuál fue (decisión de la líder del
 proyecto, 21 nov 2026). Si la combinación no tiene código, no se asigna ninguno y se explica por qué.
 
+Regla 0.3 (decisión de la líder del proyecto, 13 dic 2026): la proyección «Axial (lateral) de
+cadera» se resuelve con las propias terminologías, no con la opinión de un radiólogo, igual que el
+DeCS decide los sinónimos. LOINC no tiene una vista «axial» de cadera; la axial de cadera es la
+proyección axiolateral inferosuperior, que el Playbook nombra por su método, Danelius-Miller
+(tipo de vista LP220562-5, RadLex RID43616). La correspondencia es aproximada, porque «axial» no
+es un nombre de LOINC y porque el Playbook separa el Danelius-Miller de la lateral con rayo
+horizontal y de otras laterales que en la práctica se llaman igual.
+
 Fuente: LOINC 2.83, LOINC/RSNA Radiology Playbook. El subconjunto completo de cadera, pelvis
 y fémur (230 códigos) está en el repositorio de análisis del proyecto
 (capa2_loinc/estudios_cadera_pelvis_loinc_2_83.json). Aquí solo van los códigos que
@@ -19,7 +27,7 @@ AVISO_LOINC, en pantalla y en el expediente.
 from __future__ import annotations
 
 VERSION_LOINC = "2.83"
-VERSION_REGLA = "0.2"
+VERSION_REGLA = "0.3"
 
 AVISO_LOINC = (
     "This material contains content from LOINC (http://loinc.org). LOINC is copyright © "
@@ -39,7 +47,14 @@ CODIGOS = {
     "cadera_bilateral": ("26400-2", "XR Hip - bilateral Single view", "aproximada",
                          "El Playbook no tiene AP bilateral de cadera; el código es de una vista "
                          "bilateral sin tipo de vista."),
+    "cadera_axial_izq": ("69141-0", "XR Hip - left Danelius Miller", "aproximada", None),
+    "cadera_axial_der": ("39514-5", "XR Hip - right Danelius Miller", "aproximada", None),
+    "cadera_axial_sin_lado": ("69132-9", "XR Hip Danelius Miller", "aproximada",
+                              "Lateralidad no especificada."),
 }
+
+NOTA_AXIAL = ("LOINC no tiene una vista «axial» de cadera; se usa la axiolateral inferosuperior "
+              "(Danelius-Miller) del Playbook.")
 
 # (Proyección, Lado del estudio) -> clave de CODIGOS. Lado None = cualquier lado.
 TABLA = {
@@ -48,13 +63,17 @@ TABLA = {
     ("AP de cadera", "Derecho"): "cadera_der_ap",
     ("AP de cadera", "Sin lado"): "cadera_ap_sin_lado",
     ("AP de cadera", "Bilateral"): "cadera_bilateral",
+    ("Axial (lateral) de cadera", "Izquierdo"): "cadera_axial_izq",
+    ("Axial (lateral) de cadera", "Derecho"): "cadera_axial_der",
+    ("Axial (lateral) de cadera", "Sin lado"): "cadera_axial_sin_lado",
 }
 
 # Por qué no hay código, cuando no lo hay.
 MOTIVOS = {
     ("AP de cadera", None): "Falta el lado del estudio.",
-    ("Axial (lateral) de cadera", None): "Pendiente: los radiólogos deciden a qué vista del "
-                                         "Playbook corresponde la axial.",
+    ("Axial (lateral) de cadera", None): "Falta el lado del estudio.",
+    ("Axial (lateral) de cadera", "Bilateral"): "La axial es de un solo lado; el Playbook no tiene "
+                                                "Danelius-Miller bilateral.",
     ("Otra", None): "La proyección «Otra» no tiene código asignado.",
 }
 
@@ -69,6 +88,8 @@ def codigo_estudio(proyeccion: str | None, lado: str | None) -> dict:
     clave = TABLA.get((proyeccion, lado or None)) or TABLA.get((proyeccion, None))
     if clave:
         codigo, nombre, corresp, nota = CODIGOS[clave]
+        if clave.startswith("cadera_axial"):
+            nota = " ".join(x for x in (NOTA_AXIAL, nota) if x)
         return {**base, "loinc": codigo, "nombre_loinc": nombre, "correspondencia": corresp, "nota": nota}
     motivo = (MOTIVOS.get((proyeccion, lado or None)) or MOTIVOS.get((proyeccion, None))
               or "No hay código LOINC para esta combinación.")

@@ -47,3 +47,13 @@ python tests/test_loinc.py
 ```
 
 Solo usan textos inventados.
+
+## Regla 0.3 (13 dic 2026)
+
+Decisión de la líder del proyecto: la axial de cadera se resuelve con las terminologías, no con la opinión de un radiólogo (mismo criterio que el DeCS para los sinónimos).
+
+- LOINC 2.83 no tiene una vista «axial» de cadera. La axial de cadera es la proyección axiolateral inferosuperior, que el Playbook nombra Danelius-Miller (LP220562-5; RadLex RID43616).
+- «Axial (lateral) de cadera»: izquierda 69141-0, derecha 39514-5, sin lado 69132-9; correspondencia **aproximada**, con nota.
+- Bilateral: sin código (la axial es de un lado; no hay Danelius-Miller bilateral). Lado vacío: sin código.
+- Pruebas: 2 nuevas (38 en total); los códigos se verifican contra el subconjunto de 230 códigos del Playbook.
+- Pendiente de diseño: la plantilla v0.4 tiene un solo valor «Axial (lateral)». Para dar código exacto a la lateral, la lateral en rana y la lateral con rayo horizontal (todas existen en el Playbook) hay que separar esos valores en la plantilla.

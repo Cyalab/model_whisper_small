@@ -31,10 +31,27 @@ def test_ap_de_cadera_sin_lado_y_bilateral_como_en_el_excel():
 
 def test_sin_codigo_explica_el_motivo():
     for proy, lado in [("AP de cadera", None), ("AP de cadera", ""),
-                       ("Axial (lateral) de cadera", "Izquierdo"), ("Otra", None), (None, "Derecho")]:
+                       ("Axial (lateral) de cadera", None), ("Axial (lateral) de cadera", "Bilateral"),
+                       ("Otra", None), (None, "Derecho")]:
         r = codigo_estudio(proy, lado)
         assert r["loinc"] is None and r["nombre_loinc"] is None
         assert r["motivo"]
+
+
+def test_axial_es_danelius_miller_aproximada():
+    """Regla 0.3: la axial de cadera es la axiolateral inferosuperior (Danelius-Miller)."""
+    esperados = {"Izquierdo": "69141-0", "Derecho": "39514-5", "Sin lado": "69132-9"}
+    for lado, codigo in esperados.items():
+        r = codigo_estudio("Axial (lateral) de cadera", lado)
+        assert (r["loinc"], r["correspondencia"]) == (codigo, "aproximada")
+        assert "Danelius-Miller" in r["nota"]
+        assert r["version_regla"] == "0.3"
+
+
+def test_prellenado_axial_con_lado_propone_danelius_miller():
+    p = prellenar("Proyección axial de cadera izquierda. Fractura subcapital izquierda.")
+    assert p["campos"]["Proyección"]["valor"] == "Axial (lateral) de cadera"
+    assert p["estudio_loinc"]["loinc"] == "69141-0"
 
 
 def test_toda_combinacion_de_la_plantilla_responde_sin_error():
