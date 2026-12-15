@@ -69,3 +69,8 @@ Decisión de la líder del proyecto: separar las vistas laterales en la plantill
 - Lateral con rayo horizontal: 36987-6 izq., 37727-5 der., 36986-8 bilateral, 36985-0 sin lado; exacta.
 - Diccionario v0.2: «proyección lateral» deja de ser sinónimo de la axial; la axial lleva RID43616 (Danelius-Miller) y el sinónimo «axiolateral»; términos nuevos «proyección lateral» (RID10523), «lateral en posición de rana» (RID50107) y «lateral con rayo horizontal» (RID45782). 39 términos, 32 con RID, 25 sinónimos, 4 abreviaturas.
 - Pruebas: 40 (2 nuevas).
+
+## Diccionario v0.3 (14 dic 2026)
+
+- «Multifragmentaria» deja de ser sinónimo de «conminuta» y pasa a término propio (hallazgo, sin RID). Definición del Dr. Gener Avilés Rodríguez (decisión de María): multifragmentaria = tres o más fragmentos; conminuta = astillamiento o trituración, como el DeCS «Fracturas Conminutas». No llena la casilla «Conminución».
+- 40 términos, 32 con RID, 24 sinónimos, 4 abreviaturas. Pruebas: 42.

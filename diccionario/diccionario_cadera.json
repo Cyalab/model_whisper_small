@@ -1,8 +1,8 @@
 {
-  "version": "0.2",
-  "fecha": "2026-12-13",
+  "version": "0.3",
+  "fecha": "2026-12-14",
   "descripcion": "Diccionario de términos de cadera para el marcado automático de Aurora Voz. Alineado con el formato de descripción v0.3 y la plantilla v0.5 (RadLex + AO/OTA) y la ontología OCHM 31-B.",
-  "nota": "Los sinónimos y abreviaturas son una propuesta inicial; los radiólogos los validan en la sesión de calibración. Los códigos RID salen del archivo oficial RadLex.owl (RSNA/RadLex). v0.2 (13 dic 2026): la axial de cadera es la axiolateral inferosuperior (Danelius-Miller, RID43616) y se separa de la lateral, la lateral en rana y la lateral con rayo horizontal, como en la plantilla v0.5.",
+  "nota": "Los sinónimos y abreviaturas son una propuesta inicial; los radiólogos los validan en la sesión de calibración. Los códigos RID salen del archivo oficial RadLex.owl (RSNA/RadLex). v0.2 (13 dic 2026): la axial de cadera es la axiolateral inferosuperior (Danelius-Miller, RID43616) y se separa de la lateral, la lateral en rana y la lateral con rayo horizontal, como en la plantilla v0.5. v0.3 (14 dic 2026): «multifragmentaria» deja de ser sinónimo de «conminuta» (definición del Dr. Gener Avilés Rodríguez, apoyada por el DeCS «Fracturas Conminutas»: hueso astillado o aplastado): multifragmentaria es una fractura de tres o más fragmentos y conminuta se reserva para astillamiento o trituración. Multifragmentaria no llena la casilla «Conminución».",
   "terminos": [
     {"termino": "fémur", "categoria": "anatomia", "rid": "RID2662", "sinonimos": [], "abreviaturas": []},
     {"termino": "cabeza femoral", "categoria": "anatomia", "rid": "RID2664", "sinonimos": ["cabeza del fémur"], "abreviaturas": []},
@@ -23,7 +23,8 @@
     {"termino": "parcialmente desplazada", "categoria": "desplazamiento", "rid": "RID5840", "sinonimos": [], "abreviaturas": []},
     {"termino": "desplazada", "categoria": "desplazamiento", "rid": "RID5840", "sinonimos": [], "abreviaturas": []},
     {"termino": "impactada en valgo", "categoria": "desplazamiento", "rid": null, "ao": "31B1.1", "sinonimos": ["impactada"], "abreviaturas": []},
-    {"termino": "conminuta", "categoria": "hallazgo", "rid": "RID6341", "sinonimos": ["conminución", "multifragmentaria"], "abreviaturas": []},
+    {"termino": "conminuta", "categoria": "hallazgo", "rid": "RID6341", "sinonimos": ["conminución"], "abreviaturas": []},
+    {"termino": "multifragmentaria", "categoria": "hallazgo", "rid": null, "sinonimos": [], "abreviaturas": []},
     {"termino": "Garden I", "categoria": "garden", "rid": null, "sinonimos": ["Garden uno"], "abreviaturas": []},
     {"termino": "Garden II", "categoria": "garden", "rid": null, "sinonimos": ["Garden dos"], "abreviaturas": []},
     {"termino": "Garden III", "categoria": "garden", "rid": null, "sinonimos": ["Garden tres"], "abreviaturas": []},

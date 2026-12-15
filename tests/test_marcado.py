@@ -72,3 +72,8 @@ if __name__ == "__main__":
             except AssertionError as e:
                 fallas += 1; print("FALLA", nombre, e)
     sys.exit(1 if fallas else 0)
+
+
+def test_multifragmentaria_es_termino_propio():
+    c = colores("Fractura multifragmentaria del cuello femoral.")
+    assert ("multifragmentaria", "verde") in c

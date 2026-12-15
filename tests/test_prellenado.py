@@ -122,3 +122,11 @@ if __name__ == "__main__":
             fallas += 1
             print("FALLA", nombre, e)
     sys.exit(1 if fallas else 0)
+
+
+def test_multifragmentaria_no_es_conminucion():
+    """Diccionario v0.3: multifragmentaria es término propio y no llena «Conminución»."""
+    p = prellenar("Proyección AP de cadera derecha. Fractura intertrocantérica derecha multifragmentaria.")
+    assert p["campos"]["Conminución"]["valor"] is None
+    p = prellenar("Proyección AP de cadera derecha. Fractura intertrocantérica derecha conminuta.")
+    assert p["campos"]["Conminución"]["valor"] == "Sí"
