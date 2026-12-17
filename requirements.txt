@@ -1,0 +1,10 @@
+# Entorno de referencia de Aurora Voz (María, 16 dic 2026): el de Tubalkaal (CNS-IPICyT).
+# Versiones verificadas en ese entorno: torch y transformers. Las demás sin fijar todavía.
+torch==2.16.0            # versión solo procesador: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+transformers==5.27.1
+soundfile
+fastapi
+uvicorn
+pydantic
+python-multipart
+# Además: ffmpeg instalado en el sistema (en Tubalkaal viene en el entorno de conda, canal conda-forge).
