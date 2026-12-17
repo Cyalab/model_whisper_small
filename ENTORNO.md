@@ -1,7 +1,8 @@
 # Entorno de referencia de Aurora Voz
 
 Decisión de María (16 dic 2026): **el entorno de Tubalkaal es la referencia.** Lo que
-corre ahí, con estas versiones, es lo que se reporta en los artículos.
+corre ahí, con estas versiones, es lo que se reporta en los artículos. Tubalkaal es el
+entorno de **desarrollo y evaluación**, no de producción.
 
 | Elemento | Valor |
 |---|---|
